@@ -167,6 +167,25 @@ public class DiaryDAO {
 				+ "AND d.VISIT_AT < TO_DATE(?, 'YYYY-MM-DD') ORDER BY d.VISIT_AT", memberId, start, end);
 	}
 
+	/** 매물 비교용 (F-26): 그 매물 다이어리들의 카테고리별·종합 평균, [0]=종합, [1..4]=카테고리 */
+	public java.math.BigDecimal[] averageScores(long propertyId, long memberId) throws SQLException {
+		String sql = "SELECT ROUND(AVG(TOTAL_SCORE), 1), ROUND(AVG(SCORE_C1), 1), ROUND(AVG(SCORE_C2), 1), "
+				+ "ROUND(AVG(SCORE_C3), 1), ROUND(AVG(SCORE_C4), 1) FROM IMJ_DIARY WHERE PROPERTY_ID = ? AND MEMBER_ID = ?";
+		java.math.BigDecimal[] r = new java.math.BigDecimal[5];
+		try (Connection conn = factory.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+			ps.setLong(1, propertyId);
+			ps.setLong(2, memberId);
+			try (ResultSet rs = ps.executeQuery()) {
+				if (rs.next()) {
+					for (int i = 0; i < 5; i++) {
+						r[i] = rs.getBigDecimal(i + 1);
+					}
+				}
+			}
+		}
+		return r;
+	}
+
 	/** 매물 상세의 회차별 임장 이력 (F-12) */
 	public List<DiaryVO> findByProperty(long propertyId, long memberId) throws SQLException {
 		return list(SELECT + "WHERE d.PROPERTY_ID = ? AND d.MEMBER_ID = ? ORDER BY d.VISIT_AT DESC", propertyId, memberId);

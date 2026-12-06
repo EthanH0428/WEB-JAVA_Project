@@ -6,6 +6,15 @@ import java.util.Map;
 import java.util.Set;
 
 import kr.ac.kopo.imjang.controller.Controller;
+import kr.ac.kopo.imjang.controller.AdminChecklistController;
+import kr.ac.kopo.imjang.controller.AdminChecklistSaveController;
+import kr.ac.kopo.imjang.controller.AdminNoticeDeleteController;
+import kr.ac.kopo.imjang.controller.AdminNoticeFormController;
+import kr.ac.kopo.imjang.controller.AdminNoticeSaveController;
+import kr.ac.kopo.imjang.controller.CompareController;
+import kr.ac.kopo.imjang.controller.MyPageController;
+import kr.ac.kopo.imjang.controller.NoticeDetailController;
+import kr.ac.kopo.imjang.controller.NoticeListController;
 import kr.ac.kopo.imjang.controller.DiaryDeleteController;
 import kr.ac.kopo.imjang.controller.DiaryDetailController;
 import kr.ac.kopo.imjang.controller.DiaryFormController;
@@ -25,10 +34,14 @@ import kr.ac.kopo.imjang.controller.PropertyListController;
 import kr.ac.kopo.imjang.controller.PropertySaveController;
 import kr.ac.kopo.imjang.controller.SignupFormController;
 import kr.ac.kopo.imjang.controller.SignupProcessController;
+import kr.ac.kopo.imjang.compare.CompareService;
+import kr.ac.kopo.imjang.diary.service.ChecklistAdminService;
 import kr.ac.kopo.imjang.diary.service.DiaryService;
 import kr.ac.kopo.imjang.diary.service.PhotoService;
 import kr.ac.kopo.imjang.member.service.MemberService;
 import kr.ac.kopo.imjang.member.service.MemberServiceImpl;
+import kr.ac.kopo.imjang.mypage.MyPageDAO;
+import kr.ac.kopo.imjang.notice.service.NoticeService;
 import kr.ac.kopo.imjang.property.service.PropertyService;
 
 /** URI와 Controller 연결. 전체 목록은 README의 "URI 목록" 참고 */
@@ -72,6 +85,23 @@ public class HandlerMapping {
 		post("/diary/photo/upload.do", new PhotoUploadController(photoService));
 		post("/diary/photo/delete.do", new PhotoDeleteController(photoService));
 		mappings.put("/photo.do", new PhotoViewController(photoService));
+
+		// 매물 비교 (F-26), 내 정보 (F-06)
+		mappings.put("/compare/view.do", new CompareController(new CompareService(propertyService), propertyService));
+		mappings.put("/mypage/view.do", new MyPageController(new MyPageDAO()));
+
+		// 공지사항·임장 가이드 (F-24, 로그인 없이 열람)
+		NoticeService noticeService = new NoticeService();
+		mappings.put("/notice/list.do", new NoticeListController(noticeService));
+		mappings.put("/notice/detail.do", new NoticeDetailController(noticeService));
+
+		// 관리자 (F-25, AuthFilter가 관리자 권한 확인)
+		mappings.put("/admin/notice/form.do", new AdminNoticeFormController(noticeService));
+		post("/admin/notice/save.do", new AdminNoticeSaveController(noticeService));
+		post("/admin/notice/delete.do", new AdminNoticeDeleteController(noticeService));
+		ChecklistAdminService checklistService = new ChecklistAdminService();
+		mappings.put("/admin/checklist.do", new AdminChecklistController(checklistService));
+		post("/admin/checklist/save.do", new AdminChecklistSaveController(checklistService));
 	}
 
 	private void post(String uri, Controller controller) {
