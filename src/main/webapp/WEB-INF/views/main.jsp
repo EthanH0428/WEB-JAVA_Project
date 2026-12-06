@@ -13,9 +13,38 @@
 	<jsp:include page="/WEB-INF/views/include/header.jsp" />
 	<main class="page">
 		<c:if test="${not empty error}"><p class="msg error"><c:out value="${error}" /></p></c:if>
-		<h1><c:out value="${sessionScope.loginUser.nickname}" />님, 환영합니다</h1>
-		<div class="placeholder map">지도 영역 (F-22, 다음 단계에서 구현)</div>
-		<div class="placeholder">내 매물 목록 (F-09 ~ F-12, 다음 단계에서 구현)</div>
+		<div class="page-head">
+			<h1><c:out value="${sessionScope.loginUser.nickname}" />님, 환영합니다</h1>
+			<a class="btn primary small" href="${ctx}/property/form.do">+ 매물 등록</a>
+		</div>
+
+		<section id="dashboard-map" class="placeholder map">지도 영역 (F-22)</section>
+
+		<section class="panel">
+			<div class="panel-head">
+				<h2>내 매물 <span class="muted">${properties.size()}건</span></h2>
+				<a href="${ctx}/property/list.do">전체 보기 →</a>
+			</div>
+			<c:choose>
+				<c:when test="${empty properties}">
+					<p class="empty">등록된 임장 매물이 없습니다. 첫 매물을 등록해 보세요.</p>
+				</c:when>
+				<c:otherwise>
+					<ul class="rows">
+						<c:forEach var="p" items="${properties}" end="4">
+							<li>
+								<a href="${ctx}/property/detail.do?id=${p.propertyId}">
+									<strong><c:out value="${p.name}" /></strong>
+									<span class="muted"><c:out value="${p.region}" /> · ${p.propertyTypeLabel}</span>
+								</a>
+								<span>${p.priceText}</span>
+								<span class="status ${p.visitStatus}">${p.visitStatusLabel}</span>
+							</li>
+						</c:forEach>
+					</ul>
+				</c:otherwise>
+			</c:choose>
+		</section>
 	</main>
 </body>
 </html>
