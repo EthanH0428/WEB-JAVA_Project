@@ -19,7 +19,7 @@ import kr.ac.kopo.imjang.member.vo.LoginUser;
  * - /admin/* : 관리자가 아니면 메인으로 보내고 권한 없음을 알린다.
  * 화면에서 버튼을 숨기는 것과 별개로 서버에서 항상 검사한다.
  */
-@WebFilter(urlPatterns = { "/main.do", "/photo.do", "/property/*", "/diary/*", "/map/*", "/compare/*", "/mypage/*", "/admin/*" })
+@WebFilter(urlPatterns = { "/main.do", "/photo.do", "/property/*", "/diary/*", "/compare/*", "/mypage/*", "/admin/*" })
 public class AuthFilter implements Filter {
 
 	public static final String SESSION_KEY = "loginUser";

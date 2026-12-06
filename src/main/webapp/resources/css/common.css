@@ -183,3 +183,50 @@ dialog#viewer::backdrop { background: rgba(20, 24, 40, 0.7); }
 	.dot span { width: 40px; height: 40px; }
 	.bar-row { grid-template-columns: 96px 1fr 36px; }
 }
+
+/* ===== 지도 (F-22) ===== */
+.kmap { position: relative; margin-bottom: 4px; }
+.kmap-canvas { height: 340px; border-radius: 12px; background: #E3E6EE; }
+.kmap.small .kmap-canvas { height: 220px; }
+.kmap-msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; padding: 16px; text-align: center; color: #595966; pointer-events: none; }
+.kmap-ok .kmap-msg { display: none; }
+.kmap-fail .kmap-canvas { height: 120px; border: 1px dashed #C9CCD6; background: #FFFFFF; }
+.kmap-note:empty { display: none; }
+.kmap-pin { width: 20px; height: 20px; padding: 0; border: 2px solid #FFFFFF; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 1px 4px rgba(0,0,0,.35); cursor: pointer; }
+.kmap-pin:focus-visible { outline: 3px solid #1B1B1F; }
+.kmap-card { display: flex; flex-direction: column; gap: 4px; min-width: 170px; max-width: 240px; padding: 10px 12px; background: #FFFFFF; border: 1px solid #DADDE5; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.15); font-size: 13px; }
+.kmap-card .status { align-self: flex-start; }
+.legend { display: flex; gap: 12px; font-size: 13px; color: #595966; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+.dot-PLANNED { background: #8A8F9C; }
+.dot-VISITED { background: #2F6FED; }
+.dot-REVISIT { background: #E8833A; }
+
+/* ===== 매물 비교 (F-26) ===== */
+.chips.pick { flex-wrap: wrap; }
+.chips.pick input:disabled + span { opacity: .45; cursor: not-allowed; }
+.hint.error { color: #C62828; }
+.table.compare th[scope=row] { white-space: nowrap; background: #F6F7FA; }
+.table.compare td { min-width: 160px; }
+.table.compare td .bar { display: block; margin-bottom: 4px; }
+.table.compare td.best { color: #2F6FED; font-weight: 700; background: #EEF3FE; }
+.table.compare tr.total td { font-size: 1.05em; }
+
+/* ===== 내 정보 (F-06) ===== */
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.stat { display: flex; flex-direction: column; align-items: center; padding: 16px; border-radius: 12px; background: #F6F7FA; color: inherit; text-decoration: none; }
+.stat strong { font-size: 28px; }
+.stat span { color: #595966; font-size: 14px; }
+.topnav a.who { color: inherit; text-decoration: none; font-weight: 600; }
+
+/* ===== 공지·가이드 (F-24), 관리자 (F-25) ===== */
+.search-inline { display: flex; gap: 6px; }
+.search-inline input { padding: 6px 10px; border: 1px solid #C9CCD6; border-radius: 8px; }
+.table.notice tr.pinned td { background: #FFF8EC; }
+.notice-view h1 { margin: 8px 0 4px; }
+.notice-body { white-space: pre-wrap; line-height: 1.7; margin-top: 16px; }
+.row-form { display: grid; grid-template-columns: 150px 1fr 80px auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+.row-form:has(select[name=useYn]) { grid-template-columns: 150px 1fr 80px 110px auto; }
+.row-form select, .row-form input { padding: 6px 10px; border: 1px solid #C9CCD6; border-radius: 8px; font: inherit; }
+.row-form.off input[type=text] { color: #8A8F9C; text-decoration: line-through; }
+@media (max-width: 720px) { .row-form, .row-form:has(select[name=useYn]) { grid-template-columns: 1fr 1fr; } .row-form input[type=text] { grid-column: span 2; } }

@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 <c:set var="p" value="${property}" />
 <!DOCTYPE html>
@@ -9,6 +10,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><c:out value="${p.name}" /> | 임장 다이어리</title>
 <link rel="stylesheet" href="${ctx}/resources/css/common.css">
+<script src="${ctx}/resources/js/map.js" defer></script>
 </head>
 <body>
 	<jsp:include page="/WEB-INF/views/include/header.jsp" />
@@ -19,6 +21,7 @@
 				<p class="muted"><c:out value="${p.address}" /></p>
 			</div>
 			<div class="head-actions">
+				<a class="btn ghost small" href="${ctx}/compare/view.do?ids=${p.propertyId}">다른 매물과 비교</a>
 				<a class="btn ghost small" href="${ctx}/property/form.do?id=${p.propertyId}">수정</a>
 				<form class="inline" action="${ctx}/property/delete.do" method="post"
 					onsubmit="return confirm('이 매물을 삭제하면 연결된 임장 다이어리와 사진도 모두 삭제되며 되돌릴 수 없습니다. 삭제하시겠습니까?');">
@@ -44,13 +47,16 @@
 			</section>
 			<section class="panel">
 				<h2>위치</h2>
-				<div id="property-map" class="placeholder map small"
-					data-lat="${p.latitude}" data-lng="${p.longitude}">
-					<c:choose>
-						<c:when test="${p.hasLocation}">위도 ${p.latitude}, 경도 ${p.longitude}</c:when>
-						<c:otherwise>좌표 정보가 없어 지도에 표시되지 않습니다. 주소를 확인해 주세요.</c:otherwise>
-					</c:choose>
+				<div id="property-map" class="kmap small" data-key="${fn:escapeXml(applicationScope.kakaoJsKey)}"
+					data-empty="좌표 정보가 없어 지도에 표시되지 않습니다. 주소를 확인해 주세요.">
+					<div class="kmap-canvas"></div>
+					<p class="kmap-msg">지도를 불러오는 중입니다…</p>
+					<ul class="kmap-data" hidden>
+						<li data-lat="${p.latitude}" data-lng="${p.longitude}" data-name="${fn:escapeXml(p.name)}"
+							data-status="${p.visitStatus}" data-status-label="${p.visitStatusLabel}"></li>
+					</ul>
 				</div>
+				<p class="muted small-text"><c:out value="${p.address}" /></p>
 			</section>
 		</div>
 
