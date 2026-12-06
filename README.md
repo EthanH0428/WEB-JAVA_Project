@@ -74,7 +74,7 @@
 | 순서 | 위치 | 파일명 | 용도 | 이슈번호 |
 | --- | --- | --- | --- | --- |
 | - | [guides/](guides/commit-policy.md) | commit-policy.md | 커밋 메시지 정책 | - |
-| 1 | [docs/00_SRS/](docs/00_SRS/요구사항명세서_기능명세서_v.2.1.xlsx) | 요구사항명세서_기능명세서_v.2.1.xlsx | 요구사항 및 기능명세서 (수정이력·정책 결정 시트 포함) | [#1](https://github.com/EthanH0428/WEB-JAVA_Project/issues/1) |
+| 1 | [docs/00_SRS/](docs/00_SRS/요구사항명세서_기능명세서_v.2.2.xlsx) | 요구사항명세서_기능명세서_v.2.2.xlsx | 요구사항 및 기능명세서 (수정이력·정책 결정 시트 포함) | [#1](https://github.com/EthanH0428/WEB-JAVA_Project/issues/1) |
 | 2 | [docs/01_UseCase/](docs/01_UseCase/UseCase_v.1.png) | UseCase_v.1.png · [.drawio](docs/01_UseCase/UseCase_v.1.drawio) | 유스케이스 다이어그램 | [#2](https://github.com/EthanH0428/WEB-JAVA_Project/issues/2) |
 | 3 | [docs/02_ERD/](docs/02_ERD/개념ERD_v.1.png) | 개념ERD_v.1.png · [.drawio](docs/02_ERD/개념ERD_v.1.drawio) | 개념 데이터 모델링 | - |
 | 4 | [docs/03_StoryBoard/](docs/03_StoryBoard/와이어프레임_v.1) | 와이어프레임_v.1 (화면 5종) | 핵심 화면 구성 | - |
@@ -192,7 +192,7 @@ WEB-JAVA_Project/
 요구사항·유스케이스·개념 ERD·화면 설계를 마쳤고, 회원 기능부터 구현을 시작했습니다.
 
 * [x] 프로젝트 초기 세팅 및 커밋 정책 수립
-* [x] 요구사항 및 기능명세서 작성 (`v.2.1`)
+* [x] 요구사항 및 기능명세서 작성 (`v.2.2`)
 * [x] 유스케이스 다이어그램 작성 (`v.1`)
 * [x] 개념 ERD 설계 (`v.1`)
 * [x] 화면 설계 (와이어프레임 `v.1`, 모바일 기준 5종)
