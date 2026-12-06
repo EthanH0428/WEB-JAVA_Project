@@ -62,8 +62,8 @@ public class PropertyService {
 			p.setPropertyId(id);
 		}
 
-		// 주소가 새로 들어오거나 바뀐 경우에만 좌표를 다시 구한다
-		if (existing != null && existing.getAddress().equals(p.getAddress())) {
+		// 주소가 그대로이고 좌표도 있으면 다시 구하지 않는다 (새 주소, 바뀐 주소, 좌표가 없던 매물은 다시 구함)
+		if (existing != null && existing.getAddress().equals(p.getAddress()) && existing.isHasLocation()) {
 			p.setLatitude(existing.getLatitude());
 			p.setLongitude(existing.getLongitude());
 		} else if (geocoder.enabled()) {

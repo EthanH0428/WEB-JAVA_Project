@@ -56,7 +56,12 @@
 							data-status="${p.visitStatus}" data-status-label="${p.visitStatusLabel}"></li>
 					</ul>
 				</div>
-				<p class="muted small-text"><c:out value="${p.address}" /></p>
+				<p class="muted small-text"><c:out value="${p.address}" /><br>
+					<c:choose>
+						<c:when test="${p.hasLocation}">위도 ${p.latitude} · 경도 ${p.longitude}</c:when>
+						<c:otherwise>좌표 없음 · 카카오 키를 넣은 뒤 [수정] → [저장]하면 좌표를 다시 구합니다.</c:otherwise>
+					</c:choose>
+				</p>
 			</section>
 		</div>
 

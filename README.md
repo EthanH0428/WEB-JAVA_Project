@@ -101,7 +101,7 @@
 2. 수업 실습 프로젝트(Mission-WEB-MVC)의 `src/main/webapp/WEB-INF/lib`에 있는 jar 3개(`ojdbc11.jar`, JSTL 2개)를 이 프로젝트의 같은 폴더에 복사한다. (jar는 커밋하지 않음)
 3. `src/main/java/db.properties.example`을 같은 폴더에 `db.properties`로 복사하고 비밀번호를 채운다. (`db.properties`는 커밋하지 않음)
 4. 같은 폴더에서 `app.properties.example`을 `app.properties`로 복사하고 카카오 앱 키를 채운다. (지도·주소 변환용, 커밋하지 않음. 키가 없으면 좌표 없이 저장되고 지도 대신 안내 문구가 보임)
-   카카오 개발자 콘솔의 앱 설정에서 **Web 사이트 도메인**에 `http://localhost:8080`을 등록하고 **카카오맵** 사용 설정을 켜야 지도가 열린다.
+   카카오 개발자 콘솔 **[앱] > [플랫폼 키] > [JavaScript 키] > [JavaScript SDK 도메인]**에 `http://localhost:8080`을 등록하고 **카카오맵** 사용 설정을 켜야 지도가 열린다. (2025년 12월 콘솔 개편 이후 위치)
 5. Oracle에서 `sql/` 폴더의 SQL을 번호 순서대로 실행한다. (`01_member.sql` → `02_property.sql` → `03_diary.sql` → `04_notice.sql`)
 6. 프로젝트를 Tomcat에 추가하고 서버를 시작한 뒤 `http://localhost:8080/WEB-JAVA_Project/` 에 접속한다.
 7. 관리자 계정이 필요하면 화면에서 가입한 뒤 `sql/01_member.sql` 아래쪽의 UPDATE 문으로 권한을 바꾼다.

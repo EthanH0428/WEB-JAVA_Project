@@ -104,7 +104,9 @@
 			});
 		};
 		s.onerror = function () {
-			boxes.forEach(function (b) { fail(b, '지도를 불러오지 못했습니다. 잠시 후 다시 시도하거나 아래 목록을 이용해 주세요.'); });
+			// 카카오가 이 주소(도메인)를 허용하지 않으면 SDK 요청이 401로 거절된다
+			console.error('[map] 카카오 지도 SDK를 불러오지 못했습니다. 카카오 콘솔 [앱] > [플랫폼 키] > [JavaScript 키] > [JavaScript SDK 도메인]에 ' + location.origin + ' 이 등록돼 있는지, 카카오맵 사용 설정이 켜져 있는지 확인하세요.');
+			boxes.forEach(function (b) { fail(b, '지도를 불러오지 못했습니다. 카카오 개발자 콘솔의 JavaScript SDK 도메인에 ' + location.origin + ' 이 등록돼 있는지 확인해 주세요.'); });
 		};
 		document.head.appendChild(s);
 	});
