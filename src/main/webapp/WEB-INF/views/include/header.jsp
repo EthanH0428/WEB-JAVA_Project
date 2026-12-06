@@ -29,6 +29,7 @@
 	<nav class="menu" aria-label="주 메뉴">
 		<a href="${ctx}/main.do" class="${path == '/main.do' ? 'on' : ''}">홈</a>
 		<a href="${ctx}/property/list.do" class="${fn:startsWith(path, '/property/') ? 'on' : ''}">매물</a>
+		<a href="${ctx}/diary/list.do" class="${fn:startsWith(path, '/diary/') ? 'on' : ''}">임장 다이어리</a>
 	</nav>
 </c:if>
 <c:if test="${not empty sessionScope.flashInfo}">
