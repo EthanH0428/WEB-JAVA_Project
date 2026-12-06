@@ -45,10 +45,11 @@
 * 카카오맵 JavaScript API, 다음 우편번호 서비스 (지도·주소)
 * Chart.js (평점 차트)
 
-### 개발 환경 (가안, 명세서 Q-08)
+### 개발 환경 (수업 MVC 실습 환경 기준, 명세서 Q-08)
 * **JDK:** 21
-* **WAS:** Apache Tomcat 11 (Jakarta Servlet 6.1)
-* **DB:** Oracle Database (FREEPDB1), JDBC 드라이버 ojdbc17
+* **WAS:** Apache Tomcat 11 (Dynamic Web Module 6.0)
+* **DB:** Oracle Database (서비스 이름 FREE), JDBC 드라이버 ojdbc11
+* **라이브러리:** JSTL 3, JUnit 5
 * **IDE:** Eclipse, VS Code
 * **VCS:** Git, GitHub
 
@@ -73,7 +74,7 @@
 | 순서 | 위치 | 파일명 | 용도 | 이슈번호 |
 | --- | --- | --- | --- | --- |
 | - | [guides/](guides/commit-policy.md) | commit-policy.md | 커밋 메시지 정책 | - |
-| 1 | [docs/00_SRS/](docs/00_SRS/요구사항명세서_기능명세서_v.2.xlsx) | 요구사항명세서_기능명세서_v.2.xlsx | 요구사항 및 기능명세서 (수정이력·정책 결정 시트 포함) | [#1](https://github.com/EthanH0428/WEB-JAVA_Project/issues/1) |
+| 1 | [docs/00_SRS/](docs/00_SRS/요구사항명세서_기능명세서_v.2.1.xlsx) | 요구사항명세서_기능명세서_v.2.1.xlsx | 요구사항 및 기능명세서 (수정이력·정책 결정 시트 포함) | [#1](https://github.com/EthanH0428/WEB-JAVA_Project/issues/1) |
 | 2 | [docs/01_UseCase/](docs/01_UseCase/UseCase_v.1.png) | UseCase_v.1.png · [.drawio](docs/01_UseCase/UseCase_v.1.drawio) | 유스케이스 다이어그램 | [#2](https://github.com/EthanH0428/WEB-JAVA_Project/issues/2) |
 | 3 | [docs/02_ERD/](docs/02_ERD/개념ERD_v.1.png) | 개념ERD_v.1.png · [.drawio](docs/02_ERD/개념ERD_v.1.drawio) | 개념 데이터 모델링 | - |
 | 4 | 작성 예정 | 화면 설계서 | 화면 구성 및 이동 흐름 | - |
@@ -112,7 +113,7 @@ WEB-JAVA_Project/
 현재 설계 단계입니다. 요구사항·유스케이스·개념 ERD를 마쳤고, 화면 설계와 상세 설계를 거쳐 구현을 시작합니다.
 
 * [x] 프로젝트 초기 세팅 및 커밋 정책 수립
-* [x] 요구사항 및 기능명세서 작성 (`v.2`)
+* [x] 요구사항 및 기능명세서 작성 (`v.2.1`)
 * [x] 유스케이스 다이어그램 작성 (`v.1`)
 * [x] 개념 ERD 설계 (`v.1`)
 * [ ] 화면 설계 (와이어프레임)
