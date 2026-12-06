@@ -8,6 +8,14 @@
 *.jar
 *.war
 
+# Build output
+build/
+
+# Local secrets (DB password, API keys)
+*.env
+.env
+db.properties
+
 # Eclipse
 .metadata
 bin/
