@@ -107,6 +107,8 @@
 
 비밀번호 해시 단위 테스트: `src/main/java/test/PasswordHasherTest.java` → **Run As → JUnit Test** (DB 필요 없음)
 
+현장 사진은 `app.properties`의 `upload.dir`(비우면 홈 폴더의 `imjang-uploads`)에 저장된다. 웹 공개 폴더 밖이라 주소로 직접 열 수 없고, `/photo.do`에서 소유자를 확인한 뒤 내려준다.
+
 ## 🔗 URI 목록
 
 | 기능 | URI | 메서드 | Controller | 화면(JSP) |
@@ -122,6 +124,14 @@
 | 매물 저장 (F-09, F-12) | `/property/save.do` | POST | PropertySaveController | 성공: 상세로 이동 · 실패: 입력 화면 |
 | 매물 상세 (F-12) | `/property/detail.do?id=` | GET | PropertyDetailController | `/WEB-INF/views/property/detail.jsp` |
 | 매물 삭제 (F-12) | `/property/delete.do` | POST | PropertyDeleteController | 목록으로 이동 |
+| 다이어리 목록 (F-14) | `/diary/list.do` (`view=timeline/calendar`) | GET | DiaryListController | `/WEB-INF/views/diary/list.jsp` |
+| 다이어리 작성·수정 화면 | `/diary/form.do` (`?propertyId=`, `?id=`) | GET | DiaryFormController | `/WEB-INF/views/diary/form.jsp` |
+| 다이어리 저장 (F-13, F-16, F-19, F-20) | `/diary/save.do` | POST | DiarySaveController | 성공: 상세로 이동 · 실패: 입력 화면 |
+| 다이어리 상세 (F-15) | `/diary/detail.do?id=` | GET | DiaryDetailController | `/WEB-INF/views/diary/detail.jsp` |
+| 다이어리 삭제 (F-16) | `/diary/delete.do` | POST | DiaryDeleteController | 목록으로 이동 |
+| 사진 첨부 (F-17) | `/diary/photo/upload.do` | POST (multipart) | PhotoUploadController | 상세로 이동 |
+| 사진 삭제 | `/diary/photo/delete.do` | POST | PhotoDeleteController | 상세로 이동 |
+| 사진 보기 | `/photo.do?id=` | GET | PhotoViewController | 본인 사진만 이미지로 응답 |
 
 로그인 상태 표시(F-04)는 `include/header.jsp`, 접근 제어(F-05)는 `filter/AuthFilter.java`가 맡는다. `/property/*`, `/diary/*` 등 회원 전용 경로와 `/admin/*`(관리자 전용)를 서버에서 검사한다.
 
@@ -147,6 +157,7 @@ WEB-JAVA_Project/
 │   │   ├── filter/      # 로그인·관리자 접근 제어
 │   │   ├── member/      # 회원 vo · dao · service
 │   │   ├── property/    # 매물 vo · dao · service
+│   │   ├── diary/       # 임장 다이어리·체크리스트·사진 vo · dao · service
 │   │   └── util/        # DB 연결, 비밀번호 해시
 │   ├── test/            # JUnit 테스트
 │   ├── db.properties.example
@@ -174,7 +185,7 @@ WEB-JAVA_Project/
 * [x] 프로젝트 골격 구성 (수업 MVC 실습 구조 기반)
 * [x] 회원 기능(가입/로그인/로그아웃/접근 제어) 구현
 * [x] 매물 관리 기능 구현 (등록·목록·검색/필터·상세·수정·삭제)
-* [ ] 임장 다이어리·체크리스트·사진 기능 구현
+* [x] 임장 다이어리·체크리스트·사진 기능 구현 (작성·목록·상세·수정·삭제, 평점 자동 계산, 사진 첨부)
 * [ ] 지도·공지·관리자·매물 비교 기능 구현
 * [ ] 선택 기능 구현
 * [ ] 테스트 및 오류 수정
