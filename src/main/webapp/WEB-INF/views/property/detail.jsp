@@ -1,0 +1,67 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
+<c:set var="p" value="${property}" />
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><c:out value="${p.name}" /> | 임장 다이어리</title>
+<link rel="stylesheet" href="${ctx}/resources/css/common.css">
+</head>
+<body>
+	<jsp:include page="/WEB-INF/views/include/header.jsp" />
+	<main class="page">
+		<div class="page-head">
+			<div>
+				<h1><c:out value="${p.name}" /> <span class="status ${p.visitStatus}">${p.visitStatusLabel}</span></h1>
+				<p class="muted"><c:out value="${p.address}" /></p>
+			</div>
+			<div class="head-actions">
+				<a class="btn ghost small" href="${ctx}/property/form.do?id=${p.propertyId}">수정</a>
+				<form class="inline" action="${ctx}/property/delete.do" method="post"
+					onsubmit="return confirm('이 매물을 삭제하면 연결된 임장 다이어리와 사진도 모두 삭제되며 되돌릴 수 없습니다. 삭제하시겠습니까?');">
+					<input type="hidden" name="id" value="${p.propertyId}">
+					<button type="submit" class="btn danger small">삭제</button>
+				</form>
+			</div>
+		</div>
+
+		<div class="two-col">
+			<section class="panel">
+				<h2>매물 정보</h2>
+				<dl class="spec">
+					<dt>매물 유형</dt><dd>${p.propertyTypeLabel}</dd>
+					<dt>거래·가격</dt><dd>${p.priceText}</dd>
+					<dt>전용면적</dt><dd>${empty p.area ? '-' : p.area.stripTrailingZeros().toPlainString() += '㎡'}</dd>
+					<dt>층</dt><dd>${empty p.floorNo ? '-' : p.floorNo}${empty p.totalFloor ? '' : ' / ' += p.totalFloor}${empty p.floorNo && empty p.totalFloor ? '' : '층'}</dd>
+					<dt>준공연도</dt><dd>${empty p.builtYear ? '-' : p.builtYear}</dd>
+					<dt>중개사 연락처</dt><dd><c:out value="${empty p.agentPhone ? '-' : p.agentPhone}" /></dd>
+					<dt>종합 평점</dt><dd>${empty p.scoreText ? '평점 미등록' : '★ ' += p.scoreText += ' / 5.0'}</dd>
+					<dt>등록일</dt><dd>${p.createdAt}${empty p.updatedAt ? '' : ' (수정 ' += p.updatedAt += ')'}</dd>
+				</dl>
+			</section>
+			<section class="panel">
+				<h2>위치</h2>
+				<div id="property-map" class="placeholder map small"
+					data-lat="${p.latitude}" data-lng="${p.longitude}">
+					<c:choose>
+						<c:when test="${p.hasLocation}">위도 ${p.latitude}, 경도 ${p.longitude}</c:when>
+						<c:otherwise>좌표 정보가 없어 지도에 표시되지 않습니다. 주소를 확인해 주세요.</c:otherwise>
+					</c:choose>
+				</div>
+			</section>
+		</div>
+
+		<section class="panel" id="diaries">
+			<div class="panel-head">
+				<h2>임장 기록</h2>
+			</div>
+			<p class="empty">임장 다이어리 기능에서 회차별 기록이 여기에 표시됩니다.</p>
+		</section>
+
+		<p><a href="${ctx}/property/list.do">← 매물 목록</a></p>
+	</main>
+</body>
+</html>
