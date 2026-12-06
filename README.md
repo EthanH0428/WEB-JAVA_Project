@@ -100,8 +100,9 @@
 1. Eclipse에서 **File → Import → General → Existing Projects into Workspace**로 이 저장소 폴더를 가져온다. (Tomcat 11 런타임 이름이 `Apache Tomcat v11.0`이어야 한다)
 2. 수업 실습 프로젝트(Mission-WEB-MVC)의 `src/main/webapp/WEB-INF/lib`에 있는 jar 3개(`ojdbc11.jar`, JSTL 2개)를 이 프로젝트의 같은 폴더에 복사한다. (jar는 커밋하지 않음)
 3. `src/main/java/db.properties.example`을 같은 폴더에 `db.properties`로 복사하고 비밀번호를 채운다. (`db.properties`는 커밋하지 않음)
-4. 같은 폴더에서 `app.properties.example`을 `app.properties`로 복사하고 카카오 앱 키를 채운다. (지도·주소 변환용, 커밋하지 않음. 키가 없으면 좌표 없이 저장되고 지도에 표시되지 않음)
-5. Oracle에서 `sql/` 폴더의 SQL을 번호 순서대로 실행한다. (`01_member.sql` → `02_property.sql` → …)
+4. 같은 폴더에서 `app.properties.example`을 `app.properties`로 복사하고 카카오 앱 키를 채운다. (지도·주소 변환용, 커밋하지 않음. 키가 없으면 좌표 없이 저장되고 지도 대신 안내 문구가 보임)
+   카카오 개발자 콘솔의 앱 설정에서 **Web 사이트 도메인**에 `http://localhost:8080`을 등록하고 **카카오맵** 사용 설정을 켜야 지도가 열린다.
+5. Oracle에서 `sql/` 폴더의 SQL을 번호 순서대로 실행한다. (`01_member.sql` → `02_property.sql` → `03_diary.sql` → `04_notice.sql`)
 6. 프로젝트를 Tomcat에 추가하고 서버를 시작한 뒤 `http://localhost:8080/WEB-JAVA_Project/` 에 접속한다.
 7. 관리자 계정이 필요하면 화면에서 가입한 뒤 `sql/01_member.sql` 아래쪽의 UPDATE 문으로 권한을 바꾼다.
 
@@ -132,6 +133,16 @@
 | 사진 첨부 (F-17) | `/diary/photo/upload.do` | POST (multipart) | PhotoUploadController | 상세로 이동 |
 | 사진 삭제 | `/diary/photo/delete.do` | POST | PhotoDeleteController | 상세로 이동 |
 | 사진 보기 | `/photo.do?id=` | GET | PhotoViewController | 본인 사진만 이미지로 응답 |
+| 메인 지도 (F-22) | `/main.do` | GET | MainController | 매물을 방문 상태별 색으로 표시 |
+| 매물 비교 (F-26) | `/compare/view.do?ids=1&ids=2` | GET | CompareController | `/WEB-INF/views/compare/view.jsp` |
+| 내 정보 (F-06) | `/mypage/view.do` | GET | MyPageController | `/WEB-INF/views/mypage/view.jsp` |
+| 공지·가이드 목록 (F-24) | `/notice/list.do` (`category`, `keyword`) | GET | NoticeListController | 로그인 없이 열람 |
+| 공지·가이드 상세 (F-24) | `/notice/detail.do?id=` | GET | NoticeDetailController | 조회수 1 증가 |
+| 게시글 작성·수정 화면 (F-25) | `/admin/notice/form.do` (`?id=`) | GET | AdminNoticeFormController | 관리자만 |
+| 게시글 저장 (F-25) | `/admin/notice/save.do` | POST | AdminNoticeSaveController | 성공: 상세로 이동 · 실패: 입력 화면 |
+| 게시글 삭제 (F-25) | `/admin/notice/delete.do` | POST | AdminNoticeDeleteController | 목록으로 이동 |
+| 체크리스트 관리 (F-25) | `/admin/checklist.do` | GET | AdminChecklistController | 관리자만 |
+| 체크리스트 항목 저장 (F-25) | `/admin/checklist/save.do` | POST | AdminChecklistSaveController | 추가·수정·사용 안 함 |
 
 로그인 상태 표시(F-04)는 `include/header.jsp`, 접근 제어(F-05)는 `filter/AuthFilter.java`가 맡는다. `/property/*`, `/diary/*` 등 회원 전용 경로와 `/admin/*`(관리자 전용)를 서버에서 검사한다.
 
@@ -158,6 +169,9 @@ WEB-JAVA_Project/
 │   │   ├── member/      # 회원 vo · dao · service
 │   │   ├── property/    # 매물 vo · dao · service
 │   │   ├── diary/       # 임장 다이어리·체크리스트·사진 vo · dao · service
+│   │   ├── compare/     # 매물 비교
+│   │   ├── notice/      # 공지사항·임장 가이드 vo · dao · service
+│   │   ├── mypage/      # 내 정보와 임장 요약
 │   │   └── util/        # DB 연결, 비밀번호 해시
 │   ├── test/            # JUnit 테스트
 │   ├── db.properties.example
@@ -165,7 +179,8 @@ WEB-JAVA_Project/
 ├── src/main/webapp/
 │   ├── WEB-INF/views/   # JSP (직접 주소로 열리지 않도록 WEB-INF 아래)
 │   ├── WEB-INF/lib/     # jar 넣는 곳 (커밋 안 함)
-│   └── resources/css/   # 공통 스타일
+│   ├── resources/css/   # 공통 스타일
+│   └── resources/js/    # 카카오 지도 표시 (map.js)
 ├── .gitignore
 └── README.md
 ```
@@ -186,6 +201,6 @@ WEB-JAVA_Project/
 * [x] 회원 기능(가입/로그인/로그아웃/접근 제어) 구현
 * [x] 매물 관리 기능 구현 (등록·목록·검색/필터·상세·수정·삭제)
 * [x] 임장 다이어리·체크리스트·사진 기능 구현 (작성·목록·상세·수정·삭제, 평점 자동 계산, 사진 첨부)
-* [ ] 지도·공지·관리자·매물 비교 기능 구현
+* [x] 지도·공지·관리자·매물 비교·내 정보 기능 구현 (필수 기능 21개 구현 완료)
 * [ ] 선택 기능 구현
 * [ ] 테스트 및 오류 수정
