@@ -6,10 +6,18 @@ import java.util.Map;
 import java.util.Set;
 
 import kr.ac.kopo.imjang.controller.Controller;
+import kr.ac.kopo.imjang.controller.DiaryDeleteController;
+import kr.ac.kopo.imjang.controller.DiaryDetailController;
+import kr.ac.kopo.imjang.controller.DiaryFormController;
+import kr.ac.kopo.imjang.controller.DiaryListController;
+import kr.ac.kopo.imjang.controller.DiarySaveController;
 import kr.ac.kopo.imjang.controller.LoginFormController;
 import kr.ac.kopo.imjang.controller.LoginProcessController;
 import kr.ac.kopo.imjang.controller.LogoutController;
 import kr.ac.kopo.imjang.controller.MainController;
+import kr.ac.kopo.imjang.controller.PhotoDeleteController;
+import kr.ac.kopo.imjang.controller.PhotoUploadController;
+import kr.ac.kopo.imjang.controller.PhotoViewController;
 import kr.ac.kopo.imjang.controller.PropertyDeleteController;
 import kr.ac.kopo.imjang.controller.PropertyDetailController;
 import kr.ac.kopo.imjang.controller.PropertyFormController;
@@ -17,6 +25,8 @@ import kr.ac.kopo.imjang.controller.PropertyListController;
 import kr.ac.kopo.imjang.controller.PropertySaveController;
 import kr.ac.kopo.imjang.controller.SignupFormController;
 import kr.ac.kopo.imjang.controller.SignupProcessController;
+import kr.ac.kopo.imjang.diary.service.DiaryService;
+import kr.ac.kopo.imjang.diary.service.PhotoService;
 import kr.ac.kopo.imjang.member.service.MemberService;
 import kr.ac.kopo.imjang.member.service.MemberServiceImpl;
 import kr.ac.kopo.imjang.property.service.PropertyService;
@@ -38,6 +48,8 @@ public class HandlerMapping {
 		post("/signupProcess.do", new SignupProcessController(memberService));
 
 		PropertyService propertyService = new PropertyService();
+		DiaryService diaryService = new DiaryService();
+		PhotoService photoService = new PhotoService();
 
 		// 메인 대시보드 (로그인 필요)
 		mappings.put("/main.do", new MainController(propertyService));
@@ -46,8 +58,20 @@ public class HandlerMapping {
 		mappings.put("/property/list.do", new PropertyListController(propertyService));
 		mappings.put("/property/form.do", new PropertyFormController(propertyService));
 		post("/property/save.do", new PropertySaveController(propertyService));
-		mappings.put("/property/detail.do", new PropertyDetailController(propertyService));
+		mappings.put("/property/detail.do", new PropertyDetailController(propertyService, diaryService));
 		post("/property/delete.do", new PropertyDeleteController(propertyService));
+
+		// 임장 다이어리·체크리스트 (F-13 ~ F-16, F-19, F-20)
+		mappings.put("/diary/list.do", new DiaryListController(diaryService));
+		mappings.put("/diary/form.do", new DiaryFormController(diaryService, propertyService));
+		post("/diary/save.do", new DiarySaveController(diaryService, propertyService));
+		mappings.put("/diary/detail.do", new DiaryDetailController(diaryService));
+		post("/diary/delete.do", new DiaryDeleteController(diaryService));
+
+		// 현장 사진 (F-17)
+		post("/diary/photo/upload.do", new PhotoUploadController(photoService));
+		post("/diary/photo/delete.do", new PhotoDeleteController(photoService));
+		mappings.put("/photo.do", new PhotoViewController(photoService));
 	}
 
 	private void post(String uri, Controller controller) {
