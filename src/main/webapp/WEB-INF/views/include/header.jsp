@@ -9,11 +9,12 @@
 	<nav class="topnav">
 		<c:choose>
 			<c:when test="${empty sessionScope.loginUser}">
+				<a href="${ctx}/notice/list.do">공지·가이드</a>
 				<a href="${ctx}/login.do">로그인</a>
 				<a href="${ctx}/signup.do">회원가입</a>
 			</c:when>
 			<c:otherwise>
-				<span class="who"><c:out value="${sessionScope.loginUser.nickname}" /> 님</span>
+				<a class="who" href="${ctx}/mypage/view.do" title="내 정보"><c:out value="${sessionScope.loginUser.nickname}" /> 님</a>
 				<c:if test="${sessionScope.loginUser.admin}">
 					<span class="badge">관리자</span>
 				</c:if>
@@ -30,6 +31,12 @@
 		<a href="${ctx}/main.do" class="${path == '/main.do' ? 'on' : ''}">홈</a>
 		<a href="${ctx}/property/list.do" class="${fn:startsWith(path, '/property/') ? 'on' : ''}">매물</a>
 		<a href="${ctx}/diary/list.do" class="${fn:startsWith(path, '/diary/') ? 'on' : ''}">임장 다이어리</a>
+		<a href="${ctx}/compare/view.do" class="${fn:startsWith(path, '/compare/') ? 'on' : ''}">매물 비교</a>
+		<a href="${ctx}/notice/list.do" class="${fn:startsWith(path, '/notice/') ? 'on' : ''}">공지·가이드</a>
+		<a href="${ctx}/mypage/view.do" class="${fn:startsWith(path, '/mypage/') ? 'on' : ''}">내 정보</a>
+		<c:if test="${sessionScope.loginUser.admin}">
+			<a href="${ctx}/admin/checklist.do" class="${path == '/admin/checklist.do' ? 'on' : ''}">체크리스트 관리</a>
+		</c:if>
 	</nav>
 </c:if>
 <c:if test="${not empty sessionScope.flashInfo}">
