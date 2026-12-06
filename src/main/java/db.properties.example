@@ -1,0 +1,5 @@
+# 이 파일을 같은 폴더에 db.properties 이름으로 복사한 뒤 값을 채운다.
+# db.properties는 .gitignore에 있어 커밋되지 않는다.
+db.url=jdbc:oracle:thin:@localhost:1521/FREE
+db.user=hr
+db.password=여기에_비밀번호

@@ -16,12 +16,9 @@ build/
 .env
 db.properties
 
-# Eclipse
+# Eclipse (프로젝트 설정 .project/.classpath/.settings는 가져오기용으로 커밋)
 .metadata
 bin/
-.settings/
-.classpath
-.project
 
 # VS Code
 .vscode/
