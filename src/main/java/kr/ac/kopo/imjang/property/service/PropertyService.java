@@ -11,6 +11,8 @@ import kr.ac.kopo.imjang.common.KakaoGeocoder;
 import kr.ac.kopo.imjang.common.NotFoundException;
 import kr.ac.kopo.imjang.common.PageResult;
 import kr.ac.kopo.imjang.common.ParamUtil;
+import kr.ac.kopo.imjang.diary.dao.PhotoDAO;
+import kr.ac.kopo.imjang.diary.service.PhotoStore;
 import kr.ac.kopo.imjang.property.dao.PropertyDAO;
 import kr.ac.kopo.imjang.property.vo.PropertyForm;
 import kr.ac.kopo.imjang.property.vo.PropertySearch;
@@ -23,6 +25,7 @@ public class PropertyService {
 
 	private final PropertyDAO dao;
 	private final Geocoder geocoder;
+	private PhotoDAO photoDao; // 매물 삭제 시 사진 파일 정리용 (시험에서는 null)
 
 	/** 주소 → 좌표 변환기 (시험할 때 바꿔 끼울 수 있게 분리) */
 	public interface Geocoder {
@@ -36,6 +39,7 @@ public class PropertyService {
 			public boolean enabled() { return KakaoGeocoder.enabled(); }
 			public BigDecimal[] geocode(String a) throws IOException { return KakaoGeocoder.geocode(a); }
 		});
+		this.photoDao = new PhotoDAO();
 	}
 
 	public PropertyService(PropertyDAO dao, Geocoder geocoder) {
@@ -208,8 +212,11 @@ public class PropertyService {
 		return dao.findAll(memberId, limit);
 	}
 
+	/** 삭제 (F-12): 다이어리·점수·사진 기록은 DB에서 함께 지워지고, 사진 파일도 지운다 */
 	public void delete(long propertyId, long memberId) throws SQLException {
 		get(propertyId, memberId); // 본인 매물인지 먼저 확인
+		List<String> files = photoDao == null ? List.of() : photoDao.storedNamesByProperty(propertyId);
 		dao.delete(propertyId, memberId);
+		PhotoStore.deleteQuietly(files);
 	}
 }

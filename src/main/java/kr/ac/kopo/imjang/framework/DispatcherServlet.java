@@ -3,6 +3,7 @@ package kr.ac.kopo.imjang.framework;
 import java.io.IOException;
 
 import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -14,6 +15,8 @@ import kr.ac.kopo.imjang.controller.Controller;
  * (수업 MVC 실습 구조 기반: 404·405 처리와 UTF-8 설정 추가)
  */
 @WebServlet("*.do")
+// 현장 사진 업로드 (F-17): 1장당 10MB, 요청 1건에 사진 1장
+@MultipartConfig(fileSizeThreshold = 1024 * 1024, maxFileSize = 10 * 1024 * 1024, maxRequestSize = 11 * 1024 * 1024)
 public class DispatcherServlet extends HttpServlet {
 
 	private HandlerMapping mappings;

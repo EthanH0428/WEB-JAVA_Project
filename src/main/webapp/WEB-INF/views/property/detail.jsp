@@ -54,11 +54,28 @@
 			</section>
 		</div>
 
+		<%-- 회차별 임장 이력 (F-12, F-13 1:N) --%>
 		<section class="panel" id="diaries">
 			<div class="panel-head">
-				<h2>임장 기록</h2>
+				<h2>임장 기록 <span class="muted">${diaries.size()}회</span></h2>
+				<a class="btn primary small" href="${ctx}/diary/form.do?propertyId=${p.propertyId}">이 매물 임장 다이어리 작성</a>
 			</div>
-			<p class="empty">임장 다이어리 기능에서 회차별 기록이 여기에 표시됩니다.</p>
+			<c:choose>
+				<c:when test="${empty diaries}"><p class="empty">아직 임장 기록이 없습니다.</p></c:when>
+				<c:otherwise>
+					<ul class="rows">
+						<c:forEach var="dd" items="${diaries}" varStatus="st">
+							<li>
+								<a href="${ctx}/diary/detail.do?id=${dd.diaryId}">
+									<strong>${diaries.size() - st.index}차 · ${dd.visitDate} ${dd.purposeLabel}</strong>
+									<span class="muted"><c:out value="${dd.summary}" /></span>
+								</a>
+								<span class="score-chip">★ ${dd.totalText}</span>
+							</li>
+						</c:forEach>
+					</ul>
+				</c:otherwise>
+			</c:choose>
 		</section>
 
 		<p><a href="${ctx}/property/list.do">← 매물 목록</a></p>
