@@ -1,0 +1,9 @@
+# 이 파일을 같은 폴더에 app.properties 이름으로 복사한 뒤 값을 채운다.
+# app.properties는 .gitignore에 있어 커밋되지 않는다.
+
+# 카카오 개발자 > 내 애플리케이션 > 앱 키
+kakao.js.key=
+kakao.rest.key=
+
+# 현장 사진 저장 폴더 (비우면 홈 폴더/imjang-uploads)
+upload.dir=

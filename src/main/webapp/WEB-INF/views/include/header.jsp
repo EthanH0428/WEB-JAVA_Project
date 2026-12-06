@@ -1,7 +1,9 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%-- 로그인 상태 표시 (F-04): 모든 화면 상단 공통 --%>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%-- 공통 상단: 로그인 상태 표시 (F-04), 메뉴, 한 번만 보이는 안내 문구 --%>
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
+<c:set var="path" value="${requestScope['jakarta.servlet.forward.servlet_path']}" />
 <header class="topbar">
 	<a class="brand" href="${ctx}/main.do">임장 다이어리</a>
 	<nav class="topnav">
@@ -15,7 +17,6 @@
 				<c:if test="${sessionScope.loginUser.admin}">
 					<span class="badge">관리자</span>
 				</c:if>
-				<span class="muted" title="다음 단계에서 구현">내 정보</span>
 				<form class="inline" action="${ctx}/logout.do" method="post"
 					onsubmit="return confirm('로그아웃하시겠습니까?');">
 					<button type="submit" class="linkbtn">로그아웃</button>
@@ -24,3 +25,17 @@
 		</c:choose>
 	</nav>
 </header>
+<c:if test="${not empty sessionScope.loginUser}">
+	<nav class="menu" aria-label="주 메뉴">
+		<a href="${ctx}/main.do" class="${path == '/main.do' ? 'on' : ''}">홈</a>
+		<a href="${ctx}/property/list.do" class="${fn:startsWith(path, '/property/') ? 'on' : ''}">매물</a>
+	</nav>
+</c:if>
+<c:if test="${not empty sessionScope.flashInfo}">
+	<p class="msg info flash"><c:out value="${sessionScope.flashInfo}" /></p>
+	<c:remove var="flashInfo" scope="session" />
+</c:if>
+<c:if test="${not empty sessionScope.flashError}">
+	<p class="msg error flash"><c:out value="${sessionScope.flashError}" /></p>
+	<c:remove var="flashError" scope="session" />
+</c:if>
