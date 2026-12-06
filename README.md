@@ -95,6 +95,32 @@
 
 ---
 
+## ▶️ 로컬 실행 (수업 실습 환경)
+
+1. Eclipse에서 **File → Import → General → Existing Projects into Workspace**로 이 저장소 폴더를 가져온다. (Tomcat 11 런타임 이름이 `Apache Tomcat v11.0`이어야 한다)
+2. 수업 실습 프로젝트(Mission-WEB-MVC)의 `src/main/webapp/WEB-INF/lib`에 있는 jar 3개(`ojdbc11.jar`, JSTL 2개)를 이 프로젝트의 같은 폴더에 복사한다. (jar는 커밋하지 않음)
+3. `src/main/java/db.properties.example`을 같은 폴더에 `db.properties`로 복사하고 비밀번호를 채운다. (`db.properties`는 커밋하지 않음)
+4. Oracle에서 `sql/01_member.sql`을 실행해 회원 테이블을 만든다.
+5. 프로젝트를 Tomcat에 추가하고 서버를 시작한 뒤 `http://localhost:8080/WEB-JAVA_Project/` 에 접속한다.
+6. 관리자 계정이 필요하면 화면에서 가입한 뒤 `sql/01_member.sql` 아래쪽의 UPDATE 문으로 권한을 바꾼다.
+
+비밀번호 해시 단위 테스트: `src/main/java/test/PasswordHasherTest.java` → **Run As → JUnit Test** (DB 필요 없음)
+
+## 🔗 URI 목록
+
+| 기능 | URI | 메서드 | Controller | 화면(JSP) |
+| --- | --- | --- | --- | --- |
+| 로그인 화면 | `/login.do` | GET | LoginFormController | `/WEB-INF/views/member/loginForm.jsp` |
+| 로그인 (F-02) | `/loginProcess.do` | POST | LoginProcessController | 성공: `/main.do`로 이동 · 실패: 로그인 화면 |
+| 로그아웃 (F-03) | `/logout.do` | POST | LogoutController | `/login.do`로 이동 |
+| 회원가입 화면 | `/signup.do` | GET | SignupFormController | `/WEB-INF/views/member/signupForm.jsp` |
+| 회원가입 (F-01) | `/signupProcess.do` | POST | SignupProcessController | 성공: `/login.do`로 이동 · 실패: 가입 화면 |
+| 메인 대시보드 | `/main.do` | GET | MainController | `/WEB-INF/views/main.jsp` (로그인 필요) |
+
+로그인 상태 표시(F-04)는 `include/header.jsp`, 접근 제어(F-05)는 `filter/AuthFilter.java`가 맡는다. `/property/*`, `/diary/*` 등 회원 전용 경로와 `/admin/*`(관리자 전용)를 서버에서 검사한다.
+
+---
+
 ## 📁 디렉토리 구조
 
 ```text
@@ -106,8 +132,20 @@ WEB-JAVA_Project/
 │   └── 03_StoryBoard/   # 화면 설계 (와이어프레임)
 ├── guides/
 │   └── commit-policy.md # 커밋 컨벤션 가이드
-├── src/main/java/       # Java 소스코드 (Servlet, Service, DAO, VO) - 구현 단계에서 추가
-├── src/main/webapp/     # JSP, CSS, JS, 이미지 리소스 - 구현 단계에서 추가
+├── sql/                 # 테이블 생성 SQL
+├── src/main/java/
+│   ├── kr/ac/kopo/imjang/
+│   │   ├── framework/   # DispatcherServlet, HandlerMapping (수업 MVC 실습 구조 기반)
+│   │   ├── controller/  # 요청별 Controller
+│   │   ├── filter/      # 로그인·관리자 접근 제어
+│   │   ├── member/      # 회원 vo · dao · service
+│   │   └── util/        # DB 연결, 비밀번호 해시
+│   ├── test/            # JUnit 테스트
+│   └── db.properties.example
+├── src/main/webapp/
+│   ├── WEB-INF/views/   # JSP (직접 주소로 열리지 않도록 WEB-INF 아래)
+│   ├── WEB-INF/lib/     # jar 넣는 곳 (커밋 안 함)
+│   └── resources/css/   # 공통 스타일
 ├── .gitignore
 └── README.md
 ```
@@ -116,7 +154,7 @@ WEB-JAVA_Project/
 
 ## 🚦 진행 상태
 
-요구사항·유스케이스·개념 ERD·화면 설계를 마쳤고, 구현을 시작합니다.
+요구사항·유스케이스·개념 ERD·화면 설계를 마쳤고, 회원 기능부터 구현을 시작했습니다.
 
 * [x] 프로젝트 초기 세팅 및 커밋 정책 수립
 * [x] 요구사항 및 기능명세서 작성 (`v.2.1`)
@@ -124,8 +162,8 @@ WEB-JAVA_Project/
 * [x] 개념 ERD 설계 (`v.1`)
 * [x] 화면 설계 (와이어프레임 `v.1`, 모바일 기준 5종)
 * [ ] 논리·물리 ERD 및 테이블 정의서 작성, 테이블 생성
-* [ ] 개발 환경 구축 및 프로젝트 골격 구성
-* [ ] 회원 기능(가입/로그인/로그아웃/접근 제어) 구현
+* [x] 프로젝트 골격 구성 (수업 MVC 실습 구조 기반)
+* [ ] 회원 기능(가입/로그인/로그아웃/접근 제어) 구현 — 코드 작성 완료, 수업 환경 실행 확인 후 병합
 * [ ] 매물 관리 기능 구현
 * [ ] 임장 다이어리·체크리스트·사진 기능 구현
 * [ ] 지도·공지·관리자·매물 비교 기능 구현
