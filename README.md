@@ -77,7 +77,7 @@
 | 1 | [docs/00_SRS/](docs/00_SRS/요구사항명세서_기능명세서_v.2.1.xlsx) | 요구사항명세서_기능명세서_v.2.1.xlsx | 요구사항 및 기능명세서 (수정이력·정책 결정 시트 포함) | [#1](https://github.com/EthanH0428/WEB-JAVA_Project/issues/1) |
 | 2 | [docs/01_UseCase/](docs/01_UseCase/UseCase_v.1.png) | UseCase_v.1.png · [.drawio](docs/01_UseCase/UseCase_v.1.drawio) | 유스케이스 다이어그램 | [#2](https://github.com/EthanH0428/WEB-JAVA_Project/issues/2) |
 | 3 | [docs/02_ERD/](docs/02_ERD/개념ERD_v.1.png) | 개념ERD_v.1.png · [.drawio](docs/02_ERD/개념ERD_v.1.drawio) | 개념 데이터 모델링 | - |
-| 4 | 작성 예정 | 화면 설계서 | 화면 구성 및 이동 흐름 | - |
+| 4 | [docs/03_StoryBoard/](docs/03_StoryBoard/와이어프레임_v.1) | 와이어프레임_v.1 (화면 5종) | 핵심 화면 구성 | - |
 | 5 | 작성 예정 | 논리·물리 ERD, 테이블 정의서 | 테이블과 제약 조건 | - |
 
 `.drawio` 파일은 [draw.io](https://app.diagrams.net)에서 열어 수정할 수 있습니다.
@@ -88,6 +88,11 @@
 ### 개념 ERD
 ![개념 ERD](docs/02_ERD/개념ERD_v.1.png)
 
+### 화면 설계 (와이어프레임)
+| 로그인 | 메인 | 매물 등록 | 다이어리 작성 | 다이어리 상세 |
+| --- | --- | --- | --- | --- |
+| ![](docs/03_StoryBoard/와이어프레임_v.1/01_로그인.png) | ![](docs/03_StoryBoard/와이어프레임_v.1/02_메인대시보드.png) | ![](docs/03_StoryBoard/와이어프레임_v.1/03_매물등록.png) | ![](docs/03_StoryBoard/와이어프레임_v.1/04_임장다이어리작성.png) | ![](docs/03_StoryBoard/와이어프레임_v.1/05_임장다이어리상세.png) |
+
 ---
 
 ## 📁 디렉토리 구조
@@ -97,7 +102,8 @@ WEB-JAVA_Project/
 ├── docs/
 │   ├── 00_SRS/          # 요구사항 및 기능명세서
 │   ├── 01_UseCase/      # 유스케이스 다이어그램
-│   └── 02_ERD/          # 데이터베이스 ERD
+│   ├── 02_ERD/          # 데이터베이스 ERD
+│   └── 03_StoryBoard/   # 화면 설계 (와이어프레임)
 ├── guides/
 │   └── commit-policy.md # 커밋 컨벤션 가이드
 ├── src/main/java/       # Java 소스코드 (Servlet, Service, DAO, VO) - 구현 단계에서 추가
@@ -110,13 +116,13 @@ WEB-JAVA_Project/
 
 ## 🚦 진행 상태
 
-현재 설계 단계입니다. 요구사항·유스케이스·개념 ERD를 마쳤고, 화면 설계와 상세 설계를 거쳐 구현을 시작합니다.
+요구사항·유스케이스·개념 ERD·화면 설계를 마쳤고, 구현을 시작합니다.
 
 * [x] 프로젝트 초기 세팅 및 커밋 정책 수립
 * [x] 요구사항 및 기능명세서 작성 (`v.2.1`)
 * [x] 유스케이스 다이어그램 작성 (`v.1`)
 * [x] 개념 ERD 설계 (`v.1`)
-* [ ] 화면 설계 (와이어프레임)
+* [x] 화면 설계 (와이어프레임 `v.1`, 모바일 기준 5종)
 * [ ] 논리·물리 ERD 및 테이블 정의서 작성, 테이블 생성
 * [ ] 개발 환경 구축 및 프로젝트 골격 구성
 * [ ] 회원 기능(가입/로그인/로그아웃/접근 제어) 구현
